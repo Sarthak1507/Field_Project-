@@ -130,7 +130,7 @@ textarea:focus-visible {
 
 .login-card .password-toggle {
   position: absolute;
-  top: 50%;
+  top: calc(50% - 4px);
   right: 5px;
   width: auto;
   margin: 0;
