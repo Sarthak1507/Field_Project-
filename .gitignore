@@ -5,3 +5,4 @@ android-demo/.gradle/
 android-demo/local.properties
 android-demo/**/build/
 android-demo/.idea/
+.tools/
