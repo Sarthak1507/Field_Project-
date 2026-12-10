@@ -60,7 +60,26 @@ assets/images/       Only the two user-provided images
 database/schema.sql  MySQL 8 schema and relationships
 database/seed.py     Idempotent department/admin seed
 frontend/            Static HTML entry points, served by Flask
+android-demo/        Android WebView wrapper for same-Wi-Fi demos
 ```
+
+## Temporary Android phone demo
+
+`android-demo/` is a small Android WebView wrapper for showing the existing Flask app on a phone. The phone and computer must be on the same private Wi-Fi network, and Flask/MySQL must remain running on the computer. The APK does not bundle the backend or database.
+
+1. Install Android Studio and open the `android-demo` folder. Let Android Studio install the Android SDK and sync the Gradle project. The Android wrapper uses Android Gradle Plugin 8.13.2 and Java 17.
+2. On the computer, run `ipconfig` and note the IPv4 address for the Wi-Fi adapter (for example, `192.168.1.25`).
+3. In PowerShell at the project root, start Flask so the phone can reach it:
+
+   ```powershell
+   $env:OEMS_HOST = "0.0.0.0"
+   .\.venv\Scripts\python.exe run.py
+   ```
+
+   Keep this terminal open. If Windows Firewall asks, allow Python on the private network. On the phone, open OEMS Phone Demo and enter `http://<computer-ipv4>:5000` (replace the placeholder with the computer's address). Do not enter `127.0.0.1` or `localhost` on the phone.
+4. In Android Studio, choose **Build > Build Bundle(s) / APK(s) > Build APK(s)**. Android Studio shows the generated APK path when the build finishes; it is normally `android-demo/app/build/outputs/apk/debug/app-debug.apk`. Copy that APK to the phone and install it. The phone may ask you to allow installation from that source.
+
+This demo uses unencrypted HTTP on the local network. Use it only on a trusted private Wi-Fi network. For regular or public use, deploy Flask/MySQL behind HTTPS and update the Android app to require HTTPS.
 
 ## Security and behavior
 
