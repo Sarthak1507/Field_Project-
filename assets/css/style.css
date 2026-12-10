@@ -120,6 +120,23 @@ textarea:focus-visible {
   margin-top: 10px;
 }
 
+.password-control {
+  position: relative;
+}
+
+.password-control .field {
+  padding-right: 72px;
+}
+
+.login-card .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  width: auto;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
 .demo-note {
   font-size: 12px;
   line-height: 1.6;
