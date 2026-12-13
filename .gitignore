@@ -1,8 +1,5 @@
 .env
 .venv/
 __pycache__/
-android-demo/.gradle/
-android-demo/local.properties
-android-demo/**/build/
-android-demo/.idea/
+android-demo/build/
 .tools/
